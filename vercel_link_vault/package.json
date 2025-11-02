@@ -1,0 +1,10 @@
+{
+  "name": "vercel-link-vault",
+  "version": "1.0.0",
+  "description": "Vercel-compatible Link Vault: single protected link with keys, 1-day expiry from first use, one-time keys, admin endpoints, logging with IP and geo lookup.",
+  "main": "index.js",
+  "scripts": {
+    "start": "vercel dev"
+  },
+  "dependencies": {}
+}

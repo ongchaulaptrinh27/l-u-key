@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Link Vault</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; }
+    input, button { padding: 8px; font-size: 16px; }
+    .link { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🔒 Link Vault</h1>
+  <p>Nhập key để lấy link (1-day expiry starts on first use).</p>
+  <input id="key" placeholder="Enter key" style="width:80%"/>
+  <button id="btn">Get Link</button>
+  <div id="msg"></div>
+  <script>
+    document.getElementById('btn').addEventListener('click', async () => {
+      const key = document.getElementById('key').value.trim();
+      const msg = document.getElementById('msg');
+      msg.textContent = 'Checking...';
+      try {
+        const res = await fetch('/api/link?key=' + encodeURIComponent(key));
+        const data = await res.json();
+        if (!res.ok) {
+          msg.textContent = 'Error: ' + (data.error || 'Unknown');
+          return;
+        }
+        msg.innerHTML = 'Link: <a href="' + data.link + '" target="_blank">' + data.link + '</a><br>' +
+          'Activated: ' + data.activatedAt + '<br>Expires: ' + data.expiresAt + '<br>OneTime: ' + data.oneTime;
+      } catch (e) {
+        msg.textContent = 'Request failed: ' + e.message;
+      }
+    });
+  </script>
+</body>
+</html>
